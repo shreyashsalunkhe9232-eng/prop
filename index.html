@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>React Props Example</title>
+
+    <!-- React CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Product List</h1>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+// Functional Component with Props
+function Product(props) {
+    return (
+        <div className="card">
+            <h2>{props.name}</h2>
+            <p>Category: {props.category}</p>
+            <p>Price: ₹{props.price}</p>
+        </div>
+    );
+}
+
+// Main App Component
+function App() {
+    return (
+        <div>
+            <Product name="Laptop" category="Electronics" price="55000" />
+            <Product name="Headphones" category="Accessories" price="2000" />
+            <Product name="Chair" category="Furniture" price="7000" />
+        </div>
+    );
+}
+
+// Render React App
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+
+</script>
+
+</body>
+</html>
